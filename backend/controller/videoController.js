@@ -238,7 +238,7 @@ export const getViews = async (req, res) => {
                 $inc:{views:1}
             },
             {
-                new :true;
+                new :true
             }
         )
 
