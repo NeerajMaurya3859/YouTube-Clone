@@ -227,21 +227,35 @@ export const toggleSave = async (req, res) => {
 export const getViews = async (req, res) => {
     try {
         const { videoId } = req.params
-
-        const video = await Video.findByIdAndUpdate(
-            videoId,
-            { $inc: { views: 1 } },
-            { new: true }
+        const userId=req.userId;
+        const updatedVideo = await Video.findOneAndUpdate(
+            {
+                _id:videoId,
+                viewedBy:{$ne:userId}
+            },
+            {
+                $addToSet:{viewedBy:userId},
+                $inc:{views:1}
+            },
+            {
+                new :true;
+            }
         )
 
-        if (!video) {
-            return res.status(400).json({
-                 message: "video is not found" })
+        if (updatedVideo) {
+            return res.status(400).json(updatedVideo);
         }
-        return res.status(200).json(video)
+        const existingVideo=await Video.findById(videoId);
+        if(!existingVideo){
+            return res.status(404).json({
+                message:"video not found"
+            });
+        }
+        return res.status(200).json(existingVideo);
     } catch (error) {
+        console.error("get views error:",error);
         return res.status(500).json({
-             message: `failed to getViews ${error}` })
+             message: "failed to update video views " })
     }
 }
 
