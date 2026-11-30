@@ -7,7 +7,7 @@ import crypto from "crypto";
 import genToken from "../config/token.js"
 import sendMail from "../config/sendMail.js"
 import PendingSignup from "../model/pendingSignupModel.js"
-import {verifyFirebaseToken} from ""
+
 export const SignUp=async(req,res)=>{
     try{
         const {userName,email,password,}=req.body
