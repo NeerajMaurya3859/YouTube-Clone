@@ -16,7 +16,7 @@ function AllVideosPage({ searchQuery = "" }) {
     });
 
     if (!allVideosData.length) {
-        return <p className="text-gray-400 py-8"></p>;
+        return <p className="text-gray-400 py-8">Waking up the video server...</p>;
     }
 
     if (!filteredVideos.length) {
